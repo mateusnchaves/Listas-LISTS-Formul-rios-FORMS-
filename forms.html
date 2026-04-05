@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Cadastro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #f8fafc);
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+
+        .descricao {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #475569;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .opcoes {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .opcoes p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .opcoes label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        button[type="submit"] {
+            background: #2563eb;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        button[type="reset"] {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        button[type="reset"]:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .botoes {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Formulário de Cadastro</h1>
+        <p class="descricao">
+            Preencha os campos abaixo para realizar seu cadastro.
+        </p>
+
+        <form>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="campo">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu email">
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha">
+            </div>
+
+            <div class="campo">
+                <label for="data">Data de nascimento</label>
+                <input type="date" id="data" name="data">
+            </div>
+
+            <div class="campo">
+                <label for="curso">Selecione um curso</label>
+                <select id="curso" name="curso">
+                    <option value="">Escolha uma opção</option>
+                    <option value="ads">Análise e Desenvolvimento de Sistemas</option>
+                    <option value="si">Sistemas de Informação</option>
+                    <option value="engcomp">Engenharia da Computação</option>
+                </select>
+            </div>
+
+            <div class="opcoes">
+                <p>Turno preferido</p>
+                <label>
+                    <input type="radio" name="turno" value="manha"> Manhã
+                </label>
+                <label>
+                    <input type="radio" name="turno" value="tarde"> Tarde
+                </label>
+                <label>
+                    <input type="radio" name="turno" value="noite"> Noite
+                </label>
+            </div>
+
+            <div class="opcoes">
+                <p>Áreas de interesse</p>
+                <label>
+                    <input type="checkbox" name="interesse" value="frontend"> Front-end
+                </label>
+                <label>
+                    <input type="checkbox" name="interesse" value="backend"> Back-end
+                </label>
+                <label>
+                    <input type="checkbox" name="interesse" value="banco"> Banco de Dados
+                </label>
+            </div>
+
+            <div class="campo">
+                <label for="arquivo">Envie um arquivo</label>
+                <input type="file" id="arquivo" name="arquivo">
+            </div>
+
+            <div class="campo">
+                <label for="mensagem">Observações</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Digite uma mensagem ou observação..."></textarea>
+            </div>
+
+            <div class="botoes">
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
